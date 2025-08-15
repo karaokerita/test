@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thời tiết Đức Trọng - Lâm Đồng</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(#87ceeb, #ffffff);
+    padding: 20px;
+  }
+  .weather {
+    display: inline-block;
+    background: rgba(255,255,255,0.8);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .weather img {
+    width: 80px;
+    height: 80px;
+  }
+  .temp {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+  .desc {
+    font-size: 1.2rem;
+    color: #333;
+    text-transform: capitalize;
+  }
+</style>
+</head>
+<body>
+
+<h1>Thời tiết Đức Trọng - Lâm Đồng</h1>
+<div class="weather">
+  <div id="location"></div>
+  <img id="icon" src="" alt="icon thời tiết">
+  <div class="temp" id="temp"></div>
+  <div class="desc" id="desc"></div>
+</div>
+
+<script>
+const API_KEY = "e2121a59d9356ccdb13a85956f750120"; // API key của bạn
+const lat = 11.7400; // Vĩ độ Đức Trọng
+const lon = 108.3500; // Kinh độ Đức Trọng
+const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=vi&appid=${API_KEY}`;
+
+fetch(url)
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("location").textContent = `${data.name}, ${data.sys.country}`;
+    document.getElementById("temp").textContent = `${data.main.temp}°C`;
+    document.getElementById("desc").textContent = data.weather[0].description;
+    const iconCode = data.weather[0].icon;
+    document.getElementById("icon").src = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+  })
+  .catch(error => console.error("Lỗi khi lấy dữ liệu:", error));
+</script>
+
+</body>
+</html>
