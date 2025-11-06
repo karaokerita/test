@@ -8,105 +8,34 @@
     :root{--bg:#0f1724;--card:#0b1220;--accent:#10b981;--muted:#94a3b8}
     *{box-sizing:border-box}
     body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071021 0%, #0f1724 100%);color:#e6eef6}
-    .wrap{width:960px;max-width:95%;padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
-    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
-    .logo{width:64px;height:64px;border-radius:8px;background:linear-gradient(90deg,#ef4444,#f97316);display:flex;align-items:center;justify-content:center;font-weight:700}
-    h1{font-size:20px;margin:0}
-    p.lead{margin:6px 0 0;color:var(--muted)}
+    .wrap{width:600px;max-width:95%;padding:40px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6);text-align:center}
+    h1{font-size:24px;margin-bottom:30px}
 
-    .game{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
-    .card{background:var(--card);padding:18px;border-radius:10px}
+    .number{font-size:160px;font-weight:800;letter-spacing:2px;margin-bottom:30px}
 
-    .display{display:flex;flex-direction:column;align-items:center;justify-content:center;height:260px}
-    .number{font-size:86px;font-weight:800;letter-spacing:2px}
-    .label{color:var(--muted);margin-top:8px}
-
-    .controls{display:flex;gap:12px;margin-top:18px;align-items:center}
-    button{background:var(--accent);border:0;padding:10px 16px;border-radius:8px;color:#022;cursor:pointer;font-weight:700}
+    button{background:var(--accent);border:0;padding:14px 28px;border-radius:8px;color:#022;cursor:pointer;font-weight:700;font-size:18px;margin:0 10px}
     button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
     button:disabled{opacity:.45;cursor:not-allowed}
 
-    .info{font-size:14px;color:var(--muted);margin-top:12px}
-
-    .right{display:flex;flex-direction:column;gap:12px}
-    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
-    input[type="number"]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-    .result{padding:12px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));min-height:82px}
-    .message{font-weight:700}
-    .small{font-size:13px;color:var(--muted)}
-
-    footer{margin-top:14px;color:var(--muted);font-size:13px}
-
-    @media (max-width:800px){.game{grid-template-columns:1fr;}.number{font-size:64px}}
+    .info{font-size:16px;color:var(--muted);margin-top:20px}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="logo">R</div>
-      <div>
-        <h1>Game May Mắn — Karaoke Rita</h1>
-        <p class="lead">Bấm <strong>DỪNG</strong> khi con số quay đến. Nếu dừng đúng 10,20,30... sẽ nhận giảm giá tương ứng.</p>
-      </div>
-    </header>
-
-    <section class="game">
-      <div class="card">
-        <div class="display">
-          <div id="number" class="number">00</div>
-          <div class="label">Con số đang chạy (00 → 100)</div>
-
-          <div class="controls">
-            <button id="startBtn" class="secondary">Bắt đầu</button>
-            <button id="stopBtn">DỪNG</button>
-            <button id="resetBtn" class="secondary">Làm mới (Refresh)</button>
-          </div>
-
-          <div class="info">Trạng thái: <span id="status">Sẵn sàng</span></div>
-          <div class="info">Lưu ý: Sau khi bấm DỪNG, nút sẽ bị khoá trong 10 phút (phiên này). Refresh trang sẽ cho bấm lại ngay.</div>
-        </div>
-      </div>
-
-      <aside class="right">
-        <div class="card">
-          <label for="hourPrice">Giá 1 giờ hát (VND)</label>
-          <input id="hourPrice" type="number" value="100000" min="0" step="1000">
-
-          <div style="margin-top:12px">
-            <div class="small">Kết quả</div>
-            <div id="resultBox" class="result">
-              <div class="message" id="resultMsg">Chưa có kết quả</div>
-              <div class="small" id="priceInfo">Nhập giá và bấm DỪNG để nhận ưu đãi nếu trúng.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="small">Hướng dẫn nhanh</div>
-          <ul class="small" style="margin:8px 0 0;padding-left:18px">
-            <li>Bấm <strong>Bắt đầu</strong> để cho con số quay (hoặc tự chạy).</li>
-            <li>Bấm <strong>DỪNG</strong> để dừng con số hiện tại.</li>
-            <li>Nếu con số là 10,20,30,... thì nhận giảm tương ứng 10%,20%,30% tiền giờ hát.</li>
-            <li>Sau khi bấm DỪNG, trò chơi khóa 10 phút (trong phiên). Refresh trang sẽ reset và có thể chơi lại.</li>
-          </ul>
-        </div>
-
-      </aside>
-    </section>
-
-    <footer>Phiên bản đơn giản — Karaoke Rita. (Refresh trang để chơi lại ngay.)</footer>
+    <h1>Game May Mắn — Karaoke Rita</h1>
+    <div id="number" class="number">00</div>
+    <div>
+      <button id="startBtn" class="secondary">Bắt đầu</button>
+      <button id="stopBtn">DỪNG</button>
+    </div>
+    <div class="info">Trạng thái: <span id="status">Sẵn sàng</span></div>
   </div>
 
   <script>
-    // Elements
     const numberEl = document.getElementById('number');
     const startBtn = document.getElementById('startBtn');
     const stopBtn = document.getElementById('stopBtn');
-    const resetBtn = document.getElementById('resetBtn');
     const statusEl = document.getElementById('status');
-    const resultMsg = document.getElementById('resultMsg');
-    const priceInfo = document.getElementById('priceInfo');
-    const hourPriceInput = document.getElementById('hourPrice');
 
     let current = 0;
     let running = false;
@@ -128,9 +57,9 @@
       running = true;
       statusEl.textContent = 'Đang chạy...';
       intervalId = setInterval(()=>{
-        current = (current + 1) % 101; // 0..100
+        current = (current + 1) % 101;
         render();
-      }, 60); // tốc độ quay (ms) — thay đổi nếu cần
+      }, 30);
     }
 
     function stopSpin(){
@@ -140,34 +69,22 @@
       intervalId = null;
       statusEl.textContent = 'Đã dừng';
       evaluateResult();
-      // lock for 10 minutes (600000 ms)
       lockActions();
     }
 
     function evaluateResult(){
       const n = current;
-      const hourPrice = Number(hourPriceInput.value) || 0;
       if(n !== 0 && n % 10 === 0){
-        const percent = n; // 10 -> 10%
-        const discount = Math.min(percent,100);
-        const amount = Math.round(hourPrice * (discount/100));
-        const finalPrice = Math.max(0, hourPrice - amount);
-        resultMsg.textContent = `Chúc mừng! Dừng ở ${formatNumber(n)} → được giảm ${discount}%`;
-        priceInfo.textContent = `Giá gốc: ${formatCurrency(hourPrice)} | Giảm: ${formatCurrency(amount)} | Giá sau giảm: ${formatCurrency(finalPrice)}`;
+        alert(`🎉 Chúc mừng! Dừng ở ${formatNumber(n)} — được giảm ${n}% tiền giờ hát!`);
       } else {
-        resultMsg.textContent = `Chúc may mắn lần sau — dừng ở ${formatNumber(n)}`;
-        priceInfo.textContent = `Không có giảm giá. Giá 1 giờ: ${formatCurrency(hourPrice)}`;
+        alert(`😅 Dừng ở ${formatNumber(n)} — Chúc may mắn lần sau!`);
       }
-    }
-
-    function formatCurrency(v){
-      return new Intl.NumberFormat('vi-VN').format(v) + ' ₫';
     }
 
     function lockActions(){
       stopBtn.disabled = true;
       startBtn.disabled = true;
-      let remaining = 10 * 60; // in seconds (10 minutes)
+      let remaining = 10 * 60;
       statusEl.textContent = `Khoá — còn ${formatRemaining(remaining)}`;
 
       lockCountdownId = setInterval(()=>{
@@ -183,7 +100,6 @@
         }
       },1000);
 
-      // safety: also set a timeout to ensure re-enable after exact time
       lockTimeoutId = setTimeout(()=>{
         if(lockCountdownId) { clearInterval(lockCountdownId); lockCountdownId=null; }
         stopBtn.disabled = false;
@@ -198,37 +114,12 @@
       return `${m}:${s}`;
     }
 
-    function resetPage(){
-      // Refresh is allowed; this function simulates the refresh by reloading
-      location.reload();
-    }
+    startBtn.addEventListener('click', startSpin);
+    stopBtn.addEventListener('click', stopSpin);
 
-    // Button events
-    startBtn.addEventListener('click', ()=>{
-      startSpin();
-    });
-    stopBtn.addEventListener('click', ()=>{
-      if(!running){
-        // allow stopping even if not running (take current value)
-        evaluateResult();
-        lockActions();
-        return;
-      }
-      stopSpin();
-    });
-    resetBtn.addEventListener('click', resetPage);
-
-    // auto-start on load
     window.addEventListener('load', ()=>{
       render();
       startSpin();
-    });
-
-    // Clean up when leaving
-    window.addEventListener('beforeunload', ()=>{
-      clearInterval(intervalId);
-      clearInterval(lockCountdownId);
-      clearTimeout(lockTimeoutId);
     });
   </script>
 </body>
